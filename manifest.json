@@ -1,0 +1,33 @@
+{
+    "name": "Controle de Gastos",
+    "short_name": "Gastos",
+    "description": "Registre entradas e saídas e veja para onde o dinheiro vai.",
+    "id": "./",
+    "start_url": "./",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#080b0a",
+    "theme_color": "#080b0a",
+    "lang": "pt-BR",
+    "icons": [
+        {
+            "src": "icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any"
+        },
+        {
+            "src": "icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}
