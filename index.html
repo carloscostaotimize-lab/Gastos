@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Controle de gastos: registre entradas e saídas e veja para onde o dinheiro vai.">
+
+    <title>Controle de Gastos</title>
+
+    <!-- Configuração do aplicativo -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#080b0a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Gastos">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="icon" type="image/png" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Space+Mono&display=swap" rel="stylesheet">
+
+    <script src="extras.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <main class="app">
+
+        <div class="topo">
+            <a href="https://carloscostaotimize-lab.github.io/" class="voltar">← Voltar ao portfólio</a>
+            <button type="button" id="instalar" class="instalar" hidden>Instalar app</button>
+        </div>
+
+        <span class="label">CONTROLE DE GASTOS</span>
+        <h1>Meu <span>dinheiro.</span></h1>
+
+        <!-- RESUMO -->
+        <section class="resumo">
+            <div class="card destaque">
+                <span>SALDO</span>
+                <strong id="saldo">R$ 0,00</strong>
+            </div>
+            <div class="card">
+                <span>ENTRADAS</span>
+                <strong id="entradas" class="positivo">R$ 0,00</strong>
+            </div>
+            <div class="card">
+                <span>SAÍDAS</span>
+                <strong id="saidas" class="negativo">R$ 0,00</strong>
+            </div>
+        </section>
+
+        <!-- PRÓXIMOS VENCIMENTOS -->
+        <section class="bloco">
+            <h2>Próximos vencimentos</h2>
+            <div id="vencimentos" class="lista"></div>
+        </section>
+
+        <!-- FORMULÁRIO -->
+        <form id="form" class="form">
+
+            <div class="tipo" role="radiogroup" aria-label="Tipo de lançamento">
+                <label>
+                    <input type="radio" name="tipo" value="saida" checked>
+                    <span>Saída</span>
+                </label>
+                <label>
+                    <input type="radio" name="tipo" value="entrada">
+                    <span>Entrada</span>
+                </label>
+            </div>
+
+            <div class="campos">
+                <input type="text" id="descricao" placeholder="Descrição (ex: Mercado)"
+                       maxlength="50" autocomplete="off" required aria-label="Descrição">
+
+                <input type="number" id="valor" placeholder="Valor (R$)"
+                       min="0.01" step="0.01" inputmode="decimal" required aria-label="Valor">
+
+                <select id="categoria" aria-label="Categoria">
+                    <option>Alimentação</option>
+                    <option>Transporte</option>
+                    <option>Moradia</option>
+                    <option>Lazer</option>
+                    <option>Estudos</option>
+                    <option>Saúde</option>
+                    <option>Salário</option>
+                    <option>Outros</option>
+                </select>
+
+                <input type="date" id="data" required aria-label="Data">
+            </div>
+
+            <button type="submit" class="btn">Adicionar lançamento</button>
+        </form>
+
+        <!-- GASTOS POR CATEGORIA -->
+        <section class="bloco">
+            <h2>Gastos por categoria</h2>
+            <div id="categorias"></div>
+        </section>
+
+        <!-- LISTA -->
+        <section class="bloco">
+            <div class="bloco-topo">
+                <h2>Lançamentos</h2>
+                <div class="filtros" id="filtros">
+                    <button type="button" data-filtro="todos" class="ativo">Todos</button>
+                    <button type="button" data-filtro="entrada">Entradas</button>
+                    <button type="button" data-filtro="saida">Saídas</button>
+                </div>
+            </div>
+
+            <ul class="lista" id="lista"></ul>
+
+            <div class="rodape-app">
+                <span id="contador"></span>
+                <button type="button" id="limpar">Apagar tudo</button>
+            </div>
+        </section>
+
+        <!-- ANÁLISE DE GASTOS -->
+        <section class="bloco">
+            <div class="bloco-topo">
+                <h2>Análise de gastos</h2>
+                <input type="month" id="mes-analise" class="mes" aria-label="Mês e ano">
+            </div>
+            <div class="analise">
+                <div class="rosca" id="rosca" role="img" aria-label="Gráfico de gastos por categoria">
+                    <div class="rosca-centro">
+                        <span>TOTAL</span>
+                        <strong id="rosca-total">R$ 0,00</strong>
+                    </div>
+                </div>
+                <div id="legenda"></div>
+            </div>
+        </section>
+
+        <!-- COMPRAS PARCELADAS -->
+        <section class="bloco">
+            <h2>Compras parceladas</h2>
+            <form id="form-parcelado" class="form">
+                <div class="campos">
+                    <input type="text" id="p-desc" placeholder="Compra (ex: Geladeira)" maxlength="50" autocomplete="off" required aria-label="Descrição da compra">
+                    <input type="number" id="p-total" placeholder="Valor total (R$)" min="0.01" step="0.01" inputmode="decimal" required aria-label="Valor total">
+                    <input type="number" id="p-n" value="12" min="1" max="48" step="1" required aria-label="Número de parcelas (1 a 48)">
+                    <input type="date" id="p-data" required aria-label="Data da primeira parcela">
+                    <select id="p-categoria" aria-label="Categoria"></select>
+                    <select id="p-forma" aria-label="Forma de pagamento">
+                        <option>Cartão de crédito</option>
+                        <option>Boleto</option>
+                        <option>Débito</option>
+                        <option>Pix</option>
+                        <option>Dinheiro</option>
+                    </select>
+                </div>
+                <p class="dica" id="p-preview"></p>
+                <button type="submit" class="btn">Registrar compra parcelada</button>
+            </form>
+            <div class="lista" id="lista-compras"></div>
+        </section>
+
+        <!-- BOLETOS -->
+        <section class="bloco">
+            <h2>Boletos e contas</h2>
+            <form id="form-boleto" class="form">
+                <div class="campos">
+                    <input type="text" id="b-desc" placeholder="Boleto (ex: Energia)" maxlength="50" autocomplete="off" required aria-label="Descrição do boleto">
+                    <input type="number" id="b-valor" placeholder="Valor (R$)" min="0.01" step="0.01" inputmode="decimal" required aria-label="Valor do boleto">
+                    <select id="b-categoria" aria-label="Categoria"></select>
+                    <input type="date" id="b-venc" required aria-label="Data de vencimento">
+                    <select id="b-freq" aria-label="Frequência">
+                        <option value="unico">Único</option>
+                        <option value="mensal">Mensal</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn">Cadastrar boleto</button>
+            </form>
+            <div class="lista" id="lista-boletos"></div>
+        </section>
+
+        <!-- SEGURANÇA -->
+        <section class="bloco seguranca" id="bloco-seguranca">
+            <h2>Segurança</h2>
+            <p id="status-senha">Sem senha. Qualquer pessoa com acesso a este aparelho pode abrir o app.</p>
+            <div class="acoes">
+                <button type="button" id="btn-proteger" class="sec">Proteger com senha</button>
+                <button type="button" id="btn-bloquear" class="sec" hidden>Bloquear agora</button>
+                <button type="button" id="btn-remover" class="sec" hidden>Remover senha</button>
+            </div>
+        </section>
+
+        <p class="aviso" id="aviso-offline" hidden>
+            Você está sem internet. O app continua funcionando normalmente.
+        </p>
+
+    </main>
+
+    <!-- TELA DE BLOQUEIO -->
+    <div class="tela" id="tela-bloqueio" hidden>
+        <form class="caixa" id="form-desbloquear">
+            <h2>App bloqueado</h2>
+            <p>Digite sua senha para ver seus lançamentos.</p>
+            <input type="password" id="senha-desbloquear" autocomplete="current-password"
+                   placeholder="Senha" aria-label="Senha" required>
+            <p class="erro" id="erro-desbloquear" role="alert" hidden></p>
+            <button type="submit" class="btn">Desbloquear</button>
+            <button type="button" class="link" id="esqueci">Esqueci a senha</button>
+        </form>
+    </div>
+
+    <!-- TELA PARA CRIAR A SENHA -->
+    <div class="tela" id="tela-senha" hidden>
+        <form class="caixa" id="form-senha">
+            <h2>Proteger com senha</h2>
+            <p>Seus lançamentos serão criptografados neste aparelho.
+               <strong>Se você esquecer a senha, não existe como recuperar os dados.</strong></p>
+            <input type="password" id="senha-nova" minlength="6" autocomplete="new-password"
+                   placeholder="Nova senha (mínimo 6 caracteres)" aria-label="Nova senha" required>
+            <input type="password" id="senha-confirma" autocomplete="new-password"
+                   placeholder="Repita a senha" aria-label="Repita a senha" required>
+            <p class="erro" id="erro-senha" role="alert" hidden></p>
+            <button type="submit" class="btn">Ativar senha</button>
+            <button type="button" class="link" id="cancelar-senha">Cancelar</button>
+        </form>
+    </div>
+
+</body>
+</html>
