@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Controle de gastos: registre entradas e saídas e veja para onde o dinheiro vai.">
+
+    <title>Controle de Gastos</title>
+
+    <!-- Configuração do aplicativo -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#080b0a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Gastos">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="icon" type="image/png" href="icon-192.png">
+    <link rel="apple-touch-icon" href="icon-192.png">
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Space+Mono&display=swap" rel="stylesheet">
+
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <main class="app">
+
+        <div class="topo">
+            <a href="https://carloscostaotimize-lab.github.io/" class="voltar">← Voltar ao portfólio</a>
+            <button type="button" id="instalar" class="instalar" hidden>Instalar app</button>
+        </div>
+
+        <span class="label">CONTROLE DE GASTOS</span>
+        <h1>Meu <span>dinheiro.</span></h1>
+
+        <!-- RESUMO -->
+        <section class="resumo">
+            <div class="card destaque">
+                <span>SALDO</span>
+                <strong id="saldo">R$ 0,00</strong>
+            </div>
+            <div class="card">
+                <span>ENTRADAS</span>
+                <strong id="entradas" class="positivo">R$ 0,00</strong>
+            </div>
+            <div class="card">
+                <span>SAÍDAS</span>
+                <strong id="saidas" class="negativo">R$ 0,00</strong>
+            </div>
+        </section>
+
+        <!-- FORMULÁRIO -->
+        <form id="form" class="form">
+
+            <div class="tipo" role="radiogroup" aria-label="Tipo de lançamento">
+                <label>
+                    <input type="radio" name="tipo" value="saida" checked>
+                    <span>Saída</span>
+                </label>
+                <label>
+                    <input type="radio" name="tipo" value="entrada">
+                    <span>Entrada</span>
+                </label>
+            </div>
+
+            <div class="campos">
+                <input type="text" id="descricao" placeholder="Descrição (ex: Mercado)"
+                       maxlength="50" autocomplete="off" required aria-label="Descrição">
+
+                <input type="number" id="valor" placeholder="Valor (R$)"
+                       min="0.01" step="0.01" inputmode="decimal" required aria-label="Valor">
+
+                <select id="categoria" aria-label="Categoria">
+                    <option>Alimentação</option>
+                    <option>Transporte</option>
+                    <option>Moradia</option>
+                    <option>Lazer</option>
+                    <option>Estudos</option>
+                    <option>Saúde</option>
+                    <option>Salário</option>
+                    <option>Outros</option>
+                </select>
+
+                <input type="date" id="data" required aria-label="Data">
+            </div>
+
+            <button type="submit" class="btn">Adicionar lançamento</button>
+        </form>
+
+        <!-- GASTOS POR CATEGORIA -->
+        <section class="bloco">
+            <h2>Gastos por categoria</h2>
+            <div id="categorias"></div>
+        </section>
+
+        <!-- LISTA -->
+        <section class="bloco">
+            <div class="bloco-topo">
+                <h2>Lançamentos</h2>
+                <div class="filtros" id="filtros">
+                    <button type="button" data-filtro="todos" class="ativo">Todos</button>
+                    <button type="button" data-filtro="entrada">Entradas</button>
+                    <button type="button" data-filtro="saida">Saídas</button>
+                </div>
+            </div>
+
+            <ul class="lista" id="lista"></ul>
+
+            <div class="rodape-app">
+                <span id="contador"></span>
+                <button type="button" id="limpar">Apagar tudo</button>
+            </div>
+        </section>
+
+        <p class="aviso" id="aviso-offline" hidden>
+            Você está sem internet. O app continua funcionando normalmente.
+        </p>
+
+    </main>
+
+</body>
+</html>
